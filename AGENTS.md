@@ -104,16 +104,19 @@ src/index.ts (public surface)
 Run these before opening or updating any PR:
 
 ```bash
-# 1. Clean build (TypeScript -> dist/, must exit 0 with 0 errors)
+# 1. File line-limit check (every file in src/, test/, scripts/ must be <= 500 lines)
+./scripts/check-file-lines.sh
+
+# 2. Clean build (TypeScript -> dist/, must exit 0 with 0 errors)
 npm run clean && npm run build
 
-# 2. Typecheck tests + run full offline suite (162 tests, Node.js >= 18)
+# 3. Typecheck tests + run full offline suite (162 tests, Node.js >= 18)
 npm test
 
-# 3. Verify npm tarball contents (no src/, test/, docs/internal leaks)
+# 4. Verify npm tarball contents (no src/, test/, docs/internal leaks)
 npm pack --dry-run
 
-# 4. Optional live smoke check against real Kodik (run sparingly, requires valid token in src/example.ts)
+# 5. Optional live smoke check against real Kodik (run sparingly, requires valid token in src/example.ts)
 npm run test:live
 ```
 
@@ -121,7 +124,9 @@ npm run test:live
 
 ## 5. Git, PR, Review & Release Conventions
 
-- Follow **Conventional Commits** (`<type>(<optional-scope>): <description>`, e.g. `feat(player): ...`, `fix(http): ...`, `test: ...`, `docs: ...`) for commit messages and PR titles, and use `<type>/<short-kebab-description>` for branch names.
+- **Hard 500-line-per-file limit:** Every code file in `src/`, `test/`, and `scripts/` (`*.ts`, `*.js`, `*.sh`) must stay at or below 500 lines; verify with `./scripts/check-file-lines.sh` (also enforced in CI).
+- Follow **Conventional Commits** (`<type>(<optional-scope>): <description>`, e.g. `feat(player): ...`, `fix(http): ...`, `test: ...`, `docs: ...`) for commit messages and PR titles, and use `<type>/<short-kebab-description>` for branch names. Enable local hooks once with `git config core.hooksPath .githooks`; CI enforces both rules via `.github/workflows/conventions.yml` and `scripts/check-git-conventions.sh`.
+- Protected branch (`Protect master` requiring PR review, CODEOWNERS, resolved threads, and passing `check` + `conventions` status checks) and version tags (`Protect version tags` for `refs/tags/v*`) are enforced via GitHub Rulesets.
 - Prefer small, logically grouped commits (one per subsystem, feature, test suite, docs, or release bump) rather than one giant commit.
 - Structure PR descriptions per `.github/PULL_REQUEST_TEMPLATE.md` (`Closes #`, `Problem`, `Change`, `Three bug questions` + `Prevention` for bugs, concrete `Verification` evidence with numbers, and collapsible `## Details` for long breakdowns).
 - Perform in-house code review against [REVIEW.md](./REVIEW.md) (no external SaaS review bots like CodeRabbit) and publish the structured **Code Review Summary** and inline comments directly onto the GitHub PR via `gh`.

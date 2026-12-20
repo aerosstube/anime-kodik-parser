@@ -94,6 +94,6 @@ Post inline findings via GitHub Pull Request Review API (`event: "COMMENT"`, `si
 
 - **Zero live network calls in `npm test`:** All tests under `test/` run through `FakeKodik` (`test/support/fake-kodik.ts`) with `useFakeKodik()`, asserting zero unanswered requests and running deterministically offline.
 - **Regression coverage:** Every behavioral change or bug fix adds targeted tests in `test/` verified against broken/reverted code.
-- **Build & types:** `npm run clean && npm run build` and `npm test` (`tsc -p test` + `node:test`) pass with 0 errors and 0 skipped/failing tests.
-- **Package & docs:** `npm pack --dry-run` includes only `dist/`, `README.md`, `README.ru.md`, and `LICENSE` (no `src/`, `test/`, `AGENTS.md`, `REVIEW.md`, or `.github/`). `README.md` and `README.ru.md` stay mirrored and accurate.
-- **Repository hygiene:** Conventional Commits, clean diff scoped strictly to the PR, no committed `dist/` or `.tgz` artifacts, and zero AI co-author trailers.
+- **Build & types:** `./scripts/check-file-lines.sh` (all files `<= 500` lines), `npm run clean && npm run build`, and `npm test` (`tsc -p test` + `node:test`) pass with 0 errors and 0 skipped/failing tests.
+- **Package & docs:** `npm pack --dry-run` includes only `dist/`, `README.md`, `README.ru.md`, and `LICENSE` (no `src/`, `test/`, `scripts/`, `.githooks/`, `AGENTS.md`, `REVIEW.md`, or `.github/`). `README.md` and `README.ru.md` stay mirrored and accurate.
+- **Repository hygiene:** Branch name, commits, and PR title satisfy `scripts/check-git-conventions.sh` (Conventional Commits v1.0.0), clean diff scoped strictly to the PR, no committed `dist/` or `.tgz` artifacts, and zero AI co-author trailers.

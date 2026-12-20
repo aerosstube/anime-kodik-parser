@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "path": "src/**/*.ts",
+      "rule": "Apply the project review checklist and severity rules from REVIEW.md and invariants from AGENTS.md (mandatory token without getToken, ReplyBody/error.cause JSON parsing, dynamic player host and safe HTML/JS parsing, catalog deduplication/pagination, public API stability, zero unhandled TypeErrors).",
+      "merge_system_rule": true
+    },
+    {
+      "path": "test/**/*.ts",
+      "rule": "Verify all tests are 100% offline via FakeKodik with zero live network calls, contain no real API tokens or user IPs/PII, assert concrete requests/errors/payloads, and pass tsc -p test cleanly. Follow REVIEW.md.",
+      "merge_system_rule": true
+    }
+  ]
+}

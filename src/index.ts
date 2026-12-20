@@ -1,42 +1,32 @@
-// Экспорт ошибок
-export * from './lib/errors';
-
-// Экспорт типов
-export * from './types';
-
-// Экспорт основных классов
-export { KodikParser } from './lib/parser_kodik';
-export { Response, AsyncSession } from './lib/internal_tools';
 export {
-    Api,
-    KodikSearch,
-    KodikList,
-    OrderList,
-    SortList,
-    AnimeKind,
-    Types,
-    AnimeGenres,
-} from './lib/api_kodik';
-
-// Импорты для фабричных функций
-import { KodikParser } from './lib/parser_kodik';
-import { KodikSearch, KodikList } from './lib/api_kodik';
-
-export async function createParser(token?: string | null): Promise<KodikParser> {
-    const finalToken = token || await KodikParser.getToken();
-    return new KodikParser(finalToken);
-}
-
-export async function createSearch(token?: string | null): Promise<KodikSearch> {
-    const finalToken = token || await KodikParser.getToken();
-    return new KodikSearch(finalToken);
-}
-
-export async function createList(token?: string | null): Promise<KodikList> {
-    const finalToken = token || await KodikParser.getToken();
-    return new KodikList(finalToken);
-}
-
-export async function getToken(): Promise<string> {
-    return KodikParser.getToken();
-}
+    TokenError,
+    ServiceError,
+    PostArgumentsError,
+    NoResults,
+    UnexpectedBehavior,
+    QualityNotFound,
+    AgeRestricted,
+    TooManyRequests,
+    ContentBlocked,
+    ServiceIsOverloaded,
+    DecryptionFailure,
+    errors,
+} from './errors';
+export { KodikParser } from './KodikParser';
+export { Api } from './fluent/Api';
+export { KodikSearch } from './fluent/KodikSearch';
+export { KodikList } from './fluent/KodikList';
+export { Response } from './http/Response';
+export { AsyncSession } from './http/AsyncSession';
+export { OrderList, SortList, AnimeKind, Types, AnimeGenres } from './enums';
+export { createParser, createSearch, createList } from './factories';
+export type {
+    AnimeResult,
+    Translation,
+    AnimeInfo,
+    SearchResponse,
+    IdType,
+    ApiOptions,
+    SearchOptions,
+    RequestOptions,
+} from './types';

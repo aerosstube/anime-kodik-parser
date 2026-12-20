@@ -1,22 +1,4 @@
-/**
- * Классы ошибок для anime-parser-kodik
- */
-
-interface ErrorOptions {
-    cause?: unknown;
-}
-
-class KodikError extends Error {
-    cause?: unknown;
-
-    constructor(message: string, options?: ErrorOptions) {
-        super(message);
-        this.name = this.constructor.name;
-        if (options?.cause) {
-            this.cause = options.cause;
-        }
-    }
-}
+import { KodikError } from './KodikError';
 
 export class TokenError extends KodikError {}
 export class ServiceError extends KodikError {}

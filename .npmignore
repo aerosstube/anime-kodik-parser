@@ -62,4 +62,11 @@ tests/
 *.test.js
 *.test.ts
 *.spec.js
-*.spec.ts 
+*.spec.ts
+
+# Agent, review, and CI files
+.github/
+.opencodereview/
+AGENTS.md
+CLAUDE.md
+REVIEW.md

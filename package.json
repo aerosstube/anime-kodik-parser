@@ -1,13 +1,14 @@
 {
   "name": "@aerosstube/anime-parser-kodik-ts",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "description": "TypeScript библиотека для парсинга аниме с сайта Kodik с полной типизацией",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
     "dev": "ts-node src/entry.ts",
-    "test": "npm run build && node dist/example.js",
+    "test": "tsc -p test && node -r ts-node/register/transpile-only --test test/*.test.ts",
+    "test:live": "npm run build && node dist/example.js",
     "example": "ts-node src/example.ts",
     "start": "ts-node src/entry.ts",
     "clean": "rm -rf dist",
@@ -40,11 +41,9 @@
   "homepage": "https://github.com/aerosstube/anime-kodik-parser#readme",
   "dependencies": {
     "axios": "^1.13.5",
-    "base-64": "^1.0.0",
     "cheerio": "^1.2.0"
   },
   "devDependencies": {
-    "@types/base-64": "^1.0.2",
     "@types/node": "^25.3.0",
     "readline-sync": "^1.4.10",
     "ts-node": "^10.9.2",
@@ -56,6 +55,7 @@
   "files": [
     "dist/",
     "README.md",
+    "README.ru.md",
     "LICENSE"
   ],
   "publishConfig": {

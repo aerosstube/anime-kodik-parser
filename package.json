@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "ts-node src/entry.ts",
-    "test": "npm run build && node dist/example.js",
+    "test": "tsc -p test && node -r ts-node/register/transpile-only --test test/*.test.ts",
+    "test:live": "npm run build && node dist/example.js",
     "example": "ts-node src/example.ts",
     "start": "ts-node src/entry.ts",
     "clean": "rm -rf dist",

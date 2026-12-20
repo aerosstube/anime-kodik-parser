@@ -21,7 +21,7 @@ jobs:
     name: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Check source file line limit (<= 500 lines)
         run: ./scripts/check-file-lines.sh
@@ -47,7 +47,7 @@ jobs:
     name: test-node20
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:

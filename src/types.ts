@@ -1,7 +1,3 @@
-/**
- * Типы и интерфейсы для anime-parser-kodik
- */
-
 export interface AnimeResult {
     title: string;
     title_orig: string;

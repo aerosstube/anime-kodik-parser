@@ -67,7 +67,7 @@ Post inline findings via GitHub Pull Request Review API (`event: "COMMENT"`, `si
 - **Exports (`src/index.ts`):** All documented classes, factories (`createParser`, `createSearch`, `createList`), enums (`OrderList`, `SortList`, `AnimeKind`, `Types`, `AnimeGenres`), 11 error classes, `errors` map, and 8 TypeScript types remain exported with compatible signatures.
 - **Mandatory token invariant:** `getToken` / `KodikParser.getToken` must not exist; missing, `null`, or empty tokens fail with `TokenError` before any network call across factories, `KodikParser`, `Api`, `KodikSearch`, and `KodikList`.
 - **Error hierarchy & messages:** All errors extend `KodikError`, preserve `error.name`, `error.cause`, and Russian error texts in `src/config/Messages.ts`.
-- **Fluent API:** `KodikSearch`, `KodikList`, and `Api` return `this` on chaining methods, support `execute_async(return_json?)`, throw `UnexpectedBehavior` on synchronous `execute()`, and do not mutate caller option objects.
+- **Fluent API:** `KodikSearch`, `KodikList`, and `Api` return `this` on chaining methods, support `execute_async(return_json?)`, throw `Error` on synchronous `execute()`, and do not mutate caller option objects.
 
 ## 2. HTTP Transport, `ReplyBody` & Error Propagation
 
